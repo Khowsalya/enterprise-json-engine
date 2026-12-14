@@ -1,6 +1,6 @@
 {
   "name": "enterprise-json-engine",
-  "version": "0.3.0-beta.1",
+  "version": "0.3.0-beta.2",
   "description": "Schema-driven deterministic querying of authorized structured data",
   "type": "module",
   "exports": {
@@ -54,7 +54,19 @@
     "llm",
     "json",
     "query",
-    "analytics"
+    "analytics",
+    "natural-language",
+    "text-to-query",
+    "deterministic",
+    "nodejs"
   ],
-  "author": "Khowsalya R"
+  "author": "Khowsalya R",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Khowsalya/enterprise-json-engine.git"
+  },
+  "homepage": "https://github.com/Khowsalya/enterprise-json-engine#readme",
+  "bugs": {
+    "url": "https://github.com/Khowsalya/enterprise-json-engine/issues"
+  }
 }

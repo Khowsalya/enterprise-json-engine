@@ -2,19 +2,19 @@
 
 Enterprise JSON Engine turns natural-language questions into validated query plans and executes calculations over structured data. The universal core has zero runtime dependencies. The package targets Node.js 22 and newer and modern browsers with Web Crypto, Fetch, and module worker support.
 
-## Install the private beta
+## Install
 
-From a consumer project, point npm at the verified tarball in the release workspace.
-
-```powershell
-npm install --offline --ignore-scripts "C:/path/to/enterprise-json-engine/release/enterprise-json-engine-0.3.0-beta.1.tgz"
+```bash
+npm install enterprise-json-engine@beta
 ```
 
-The following registry install applies after publication approval and publication.
+To pin this exact release:
 
-```powershell
-npm install --save-exact enterprise-json-engine@0.3.0-beta.1
+```bash
+npm install --save-exact enterprise-json-engine@0.3.0-beta.2
 ```
+
+Requires Node.js 22 or newer. This is a public beta: evaluate it with synthetic or non-sensitive data and read [Security and deployment](docs/SECURITY.md) before any production use.
 
 ## Run a local query
 
@@ -58,6 +58,7 @@ Legacy plans and `ask(data, question, overrides)` continue to work. Planning now
 
 Raw queries and direct execution enforce the same default 10 MiB dataset byte ceiling as registration. Browser paths default to 10,000 rows per array. Either `maxBrowserRows` or the legacy `maxDatasetRows` sets the browser ceiling. The lower value wins when both are configured. See the [resource limits reference](docs/API.md#resource-limits).
 See the [requirements traceability matrix](docs/REQUIREMENT-TRACEABILITY.md) and [beta implementation and profiling notes](docs/BETA-HARDENING.md).
+
 ## Live provider deadlines
 
 Configure deadlines at client creation. The live provider examples use the following limits in milliseconds.
@@ -68,7 +69,7 @@ Configure deadlines at client creation. The live provider examples use the follo
 | `timeoutMs` | 30,000 | 15,000 |
 | `maxTotalTimeMs` | 8,000 | 40,000 |
 
-The field-security runner previously inherited all three defaults. Its 3-second planning deadline could expire during the first Gemini HTTP attempt, before the engine received a plan to validate. The basic example also inherited all three defaults. The Gemini, parameterized and fresh-data examples set a 30-second planning deadline but inherited the 8-second overall deadline and 30-second HTTP timeout. The concurrency runner used a 25-second planning deadline, a 20-second HTTP timeout and a 30-second overall deadline. Advanced, historical and tenant-isolation examples already used the limits shown above.
+Per-example deadline history is in [Live examples](docs/LIVE-EXAMPLES.md).
 
 The registered-dataset query deadline starts before dataset resolution. Planning uses one deadline and AI budget across retries, fallbacks and corrections. Each HTTP attempt uses the smaller of `timeoutMs` and the remaining planning time. Local execution uses a cooperative **5,000 ms** default `maxExecutionTimeMs`, bounded by the remaining query time. A warm exact hit still runs the plan on the current authorized data under the query and execution limits.
 

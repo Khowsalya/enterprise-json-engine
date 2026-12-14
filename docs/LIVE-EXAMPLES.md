@@ -1,0 +1,3 @@
+# Live example deadlines
+
+The field-security runner previously inherited all three defaults. Its 3-second planning deadline could expire during the first Gemini HTTP attempt, before the engine received a plan to validate. The basic example also inherited all three defaults. The Gemini, parameterized and fresh-data examples set a 30-second planning deadline but inherited the 8-second overall deadline and 30-second HTTP timeout. The concurrency runner used a 25-second planning deadline, a 20-second HTTP timeout and a 30-second overall deadline. Advanced, historical and tenant-isolation examples already used the limits shown above.
