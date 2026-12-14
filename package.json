@@ -1,0 +1,60 @@
+{
+  "name": "enterprise-json-engine",
+  "version": "0.3.0-beta.1",
+  "description": "Schema-driven deterministic querying of authorized structured data",
+  "type": "module",
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./browser.d.ts",
+        "default": "./src/browser/index.js"
+      },
+      "types": "./index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./browser": {
+      "types": "./browser.d.ts",
+      "import": "./src/browser/index.js"
+    },
+    "./server": {
+      "types": "./index.d.ts",
+      "import": "./src/server/index.js"
+    },
+    "./core": {
+      "types": "./core.d.ts",
+      "import": "./src/core/index.js"
+    },
+    "./postgresql": {
+      "types": "./postgresql.d.ts",
+      "import": "./src/server/postgresql.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE",
+    "browser.d.ts",
+    "core.d.ts",
+    "postgresql.d.ts",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "benchmark": "node benchmarks/run.js",
+    "prepublishOnly": "npm test"
+  },
+  "license": "MIT",
+  "keywords": [
+    "llm",
+    "json",
+    "query",
+    "analytics"
+  ],
+  "author": "Khowsalya R"
+}

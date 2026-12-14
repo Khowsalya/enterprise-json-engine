@@ -1,0 +1,5 @@
+langchain-community==0.4.2
+langchain-classic==1.1.0
+langchain-core==1.9.4
+langchain-google-genai==4.6.0
+google-genai==3.7.0

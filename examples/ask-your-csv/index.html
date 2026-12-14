@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ask Your CSV</title>
+<h1>Ask Your CSV</h1>
+<label>CSV file <input id="file" type="file" accept=".csv,text/csv"></label>
+<pre id="preview"></pre>
+<button id="previous">Previous page</button>
+<button id="next">Next page</button>
+<label>Scope <select id="scope"><option>currentPage</option><option>loadedData</option></select></label>
+<form id="query">
+  <label>Question <input id="question" required placeholder="How many rows?"></label>
+  <button>Ask</button>
+</form>
+<p>Try “How many rows?” or “Show the rows”.</p>
+<pre id="result" aria-live="polite"></pre>
+<script type="module" src="./index.js"></script>
+</html>
